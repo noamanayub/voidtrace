@@ -1,0 +1,48 @@
+# Full stack in Docker: web UI, API server, and Ollama for the offline chat model + OCR.
+#   docker compose up --build      then open http://localhost:8080
+# Ports bind to 127.0.0.1 only: the API has no auth unless VOIDTRACE_API_KEY(S) is set,
+# and Ollama allows any browser origin so the web UI can call it.
+# Stop any Ollama already running on this computer first, or change the 11434 port mapping.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:7860:7860"
+    env_file:
+      - path: .env        # optional: OPENROUTER_API_KEY, VOIDTRACE_API_KEY, ... (see README)
+        required: false
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.18
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_ORIGINS: "*"   # the web UI calls Ollama straight from the browser
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+  # One-shot: downloads the offline chat model and the OCR model into the ollama volume, then exits.
+  ollama-models:
+    image: ollama/ollama:0.40.18
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: "ollama:11434"
+    entrypoint: ["/bin/sh", "-c", "sleep 5 && ollama pull iamherebefore/anything-1:3b && ollama pull glm-ocr"]
+    restart: "no"
+
+volumes:
+  ollama:

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="vt-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d131a"/>
+      <stop offset="55%" stop-color="#080b10"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <radialGradient id="vt-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#30d158" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vt-prism" x1="112" y1="104" x2="400" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="50%" stop-color="#30d158"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="vt-ring" x1="96" y1="72" x2="416" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#30d158" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#30d158" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="vt-rim" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#30d158" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Apple-style squircle -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#vt-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#vt-glow)"/>
+  <rect x="20" y="20" width="472" height="472" rx="108" stroke="url(#vt-rim)" stroke-width="4"/>
+
+  <!-- Unchained / broken outer hexagonal barrier (jailbreak + cyber shield) -->
+  <path
+    d="M256 78 L398 158 L398 292 M360 374 L256 434 L114 354 L114 158 L194 112"
+    stroke="url(#vt-ring)"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Cyber breach spark ticks at the unchained gap -->
+  <path
+    d="M222 96 L236 88 M382 326 L392 314"
+    stroke="#22d3ee"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+
+  <!-- Core geometric V neural-prism mark -->
+  <path
+    d="M168 176 L256 358 L344 176"
+    stroke="url(#vt-prism)"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner neural trace crossbar & terminal pulse -->
+  <path
+    d="M210 176 L256 268 L302 176"
+    stroke="#e2fdf0"
+    stroke-opacity="0.92"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- LLM neural circuit nodes -->
+  <circle cx="168" cy="176" r="16" fill="#0b1016" stroke="#4ade80" stroke-width="8"/>
+  <circle cx="344" cy="176" r="16" fill="#0b1016" stroke="#22d3ee" stroke-width="8"/>
+  <circle cx="256" cy="358" r="16" fill="#0b1016" stroke="#30d158" stroke-width="8"/>
+  <circle cx="256" cy="144" r="10" fill="#22d3ee"/>
+</svg>

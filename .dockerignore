@@ -1,0 +1,13 @@
+# Shared by backend/Dockerfile and frontend/Dockerfile (both build from the repo root).
+node_modules
+**/node_modules
+**/.next
+**/out
+**/*.tsbuildinfo
+offline_model
+desktop
+research
+docs
+.env
+.env.*
+*.log
